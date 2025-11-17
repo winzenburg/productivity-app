@@ -163,7 +163,7 @@ export default function Calendar({
     dayCells.push(
       <div 
         key={`empty-${i}`} 
-        className="min-h-24 p-2 bg-gray-50"
+        className="min-h-24 p-2 bg-gray-50 dark:bg-gray-700"
         role="presentation"
         aria-hidden="true"
       ></div>
@@ -192,11 +192,11 @@ export default function Calendar({
           }
         }}
         aria-label={`${dateLabel}. ${items.length} scheduled ${items.length === 1 ? 'item' : 'items'}. Drop tasks here to schedule them.`}
-        className={`min-h-24 p-2 border border-gray-200 hover:bg-green-50 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 transition-colors ${
-          today ? 'bg-green-100 ring-2 ring-green-500' : 'bg-white'
+        className={`min-h-24 p-2 border border-gray-200 dark:border-gray-600 hover:bg-green-50 dark:hover:bg-green-900/30 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 transition-colors ${
+          today ? 'bg-green-100 dark:bg-green-900/50 ring-2 ring-green-500' : 'bg-white dark:bg-gray-800'
         }`}
       >
-        <div className={`text-sm font-medium mb-2 ${today ? 'text-green-700' : 'text-gray-700'}`}>
+        <div className={`text-sm font-medium mb-2 ${today ? 'text-green-700 dark:text-green-400' : 'text-gray-700 dark:text-gray-300'}`}>
           {day}
         </div>
         <div className="space-y-1" role="list">
@@ -245,20 +245,20 @@ export default function Calendar({
     return (
       <>
         <div className="flex items-center justify-between mb-6">
-          <h2 className="text-2xl font-semibold text-gray-800">
+          <h2 className="text-2xl font-semibold text-gray-800 dark:text-gray-100">
             {monthNames[weekStart.getMonth()]} {weekStart.getDate()} - {monthNames[weekEnd.getMonth()]} {weekEnd.getDate()}, {weekEnd.getFullYear()}
           </h2>
           <div className="flex gap-2">
             <button
               onClick={previousWeek}
-              className="px-4 py-2 bg-gray-200 text-gray-700 rounded-md hover:bg-gray-300 transition-colors font-medium"
+              className="px-4 py-2 bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-200 rounded-md hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors font-medium"
               aria-label="Previous week"
             >
               ←
             </button>
             <button
               onClick={nextWeek}
-              className="px-4 py-2 bg-gray-200 text-gray-700 rounded-md hover:bg-gray-300 transition-colors font-medium"
+              className="px-4 py-2 bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-200 rounded-md hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors font-medium"
               aria-label="Next week"
             >
               →
@@ -266,7 +266,7 @@ export default function Calendar({
           </div>
         </div>
 
-        <div className="grid grid-cols-7 gap-0 border border-gray-200 rounded-lg overflow-hidden" role="grid" aria-label="Weekly calendar view">
+        <div className="grid grid-cols-7 gap-0 border border-gray-200 dark:border-gray-600 rounded-lg overflow-hidden" role="grid" aria-label="Weekly calendar view">
           {weekDays.map((date, index) => {
             const items = getItemsForDate(date)
             const today = isToday(date)
@@ -274,10 +274,10 @@ export default function Calendar({
             const dateLabel = date.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })
             
             return (
-              <div key={index} className="flex flex-col border-r border-gray-200 last:border-r-0" role="columnheader">
-                <div className="bg-gray-100 text-gray-700 font-semibold text-center py-2 text-sm border-b border-gray-200">
+              <div key={index} className="flex flex-col border-r border-gray-200 dark:border-gray-600 last:border-r-0" role="columnheader">
+                <div className="bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-200 font-semibold text-center py-2 text-sm border-b border-gray-200 dark:border-gray-600">
                   <div>{dayNames[date.getDay()]}</div>
-                  <div className={`text-lg ${today ? 'text-green-600 font-bold' : ''}`}>
+                  <div className={`text-lg ${today ? 'text-green-600 dark:text-green-400 font-bold' : ''}`}>
                     {date.getDate()}
                   </div>
                 </div>
@@ -293,8 +293,8 @@ export default function Calendar({
                     }
                   }}
                   aria-label={`${dateLabel}. ${items.length} scheduled ${items.length === 1 ? 'item' : 'items'}. Drop tasks here to schedule them.`}
-                  className={`min-h-96 p-3 hover:bg-green-50 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 transition-colors ${
-                    today ? 'bg-green-100' : 'bg-white'
+                  className={`min-h-96 p-3 hover:bg-green-50 dark:hover:bg-green-900/30 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 transition-colors ${
+                    today ? 'bg-green-100 dark:bg-green-900/50' : 'bg-white dark:bg-gray-800'
                   }`}
                 >
                   <div className="space-y-2" role="list">
@@ -344,20 +344,20 @@ export default function Calendar({
     return (
       <>
         <div className="flex items-center justify-between mb-6">
-          <h2 className="text-2xl font-semibold text-gray-800">
+          <h2 className="text-2xl font-semibold text-gray-800 dark:text-gray-100">
             {monthNames[currentDate.getMonth()]} {currentDate.getFullYear()}
           </h2>
           <div className="flex gap-2">
             <button
               onClick={previousMonth}
-              className="px-4 py-2 bg-gray-200 text-gray-700 rounded-md hover:bg-gray-300 transition-colors font-medium"
+              className="px-4 py-2 bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-200 rounded-md hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors font-medium"
               aria-label="Previous month"
             >
               ←
             </button>
             <button
               onClick={nextMonth}
-              className="px-4 py-2 bg-gray-200 text-gray-700 rounded-md hover:bg-gray-300 transition-colors font-medium"
+              className="px-4 py-2 bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-200 rounded-md hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors font-medium"
               aria-label="Next month"
             >
               →
@@ -365,12 +365,12 @@ export default function Calendar({
           </div>
         </div>
 
-        <div className="grid grid-cols-7 gap-0 border border-gray-200 rounded-lg overflow-hidden" role="grid" aria-label={`${monthNames[currentDate.getMonth()]} ${currentDate.getFullYear()} calendar`}>
+        <div className="grid grid-cols-7 gap-0 border border-gray-200 dark:border-gray-600 rounded-lg overflow-hidden" role="grid" aria-label={`${monthNames[currentDate.getMonth()]} ${currentDate.getFullYear()} calendar`}>
           {dayNames.map((day) => (
             <div
               key={day}
               role="columnheader"
-              className="bg-gray-100 text-gray-700 font-semibold text-center py-2 text-sm border-b border-gray-200"
+              className="bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-200 font-semibold text-center py-2 text-sm border-b border-gray-200 dark:border-gray-600"
             >
               {day}
             </div>
@@ -382,16 +382,16 @@ export default function Calendar({
   }
 
   return (
-    <div className="bg-white rounded-lg shadow-md p-6">
+    <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-6">
       <h2 id="calendar-heading" className="sr-only">Calendar</h2>
       <div className="flex items-center justify-between mb-6">
-        <div className="flex gap-2 bg-gray-100 rounded-lg p-1">
+        <div className="flex gap-2 bg-gray-100 dark:bg-gray-700 rounded-lg p-1">
           <button
             onClick={() => setViewMode('week')}
             className={`px-4 py-2 rounded-md font-medium transition-colors ${
               viewMode === 'week'
-                ? 'bg-white text-gray-800 shadow-sm'
-                : 'text-gray-600 hover:text-gray-800'
+                ? 'bg-white dark:bg-gray-600 text-gray-800 dark:text-gray-100 shadow-sm'
+                : 'text-gray-600 dark:text-gray-300 hover:text-gray-800 dark:hover:text-gray-100'
             }`}
             aria-label="Week view"
           >
@@ -401,8 +401,8 @@ export default function Calendar({
             onClick={() => setViewMode('month')}
             className={`px-4 py-2 rounded-md font-medium transition-colors ${
               viewMode === 'month'
-                ? 'bg-white text-gray-800 shadow-sm'
-                : 'text-gray-600 hover:text-gray-800'
+                ? 'bg-white dark:bg-gray-600 text-gray-800 dark:text-gray-100 shadow-sm'
+                : 'text-gray-600 dark:text-gray-300 hover:text-gray-800 dark:hover:text-gray-100'
             }`}
             aria-label="Month view"
           >
@@ -413,8 +413,8 @@ export default function Calendar({
 
       {viewMode === 'week' ? renderWeekView() : renderMonthView()}
 
-      <div className="mt-6 p-4 bg-gray-50 rounded-md border border-gray-200">
-        <p className="text-sm text-gray-600">
+      <div className="mt-6 p-4 bg-gray-50 dark:bg-gray-700 rounded-md border border-gray-200 dark:border-gray-600">
+        <p className="text-sm text-gray-600 dark:text-gray-300">
           <span aria-hidden="true">📅</span> <strong>Tip:</strong> Drop tasks here to schedule them. Click scheduled tasks to move them back. Keyboard users can use Tab to navigate and Enter or Space to interact.
         </p>
       </div>
