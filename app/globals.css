@@ -8,6 +8,12 @@
   --background-end-rgb: 255, 255, 255;
 }
 
+.dark {
+  --foreground-rgb: 255, 255, 255;
+  --background-start-rgb: 17, 24, 39;
+  --background-end-rgb: 31, 41, 55;
+}
+
 body {
   color: rgb(var(--foreground-rgb));
   background: linear-gradient(
@@ -47,6 +53,11 @@ body {
 /* Focus indicators - ensure they meet WCAG AA contrast requirements */
 *:focus-visible {
   outline: 2px solid #16a34a; /* green-600 */
+  outline-offset: 2px;
+}
+
+.dark *:focus-visible {
+  outline: 2px solid #22c55e; /* green-500 for better contrast in dark mode */
   outline-offset: 2px;
 }
 

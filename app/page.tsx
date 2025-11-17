@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react'
 import TodoList from '@/components/TodoList'
 import Calendar from '@/components/Calendar'
+import DarkModeToggle from '@/components/DarkModeToggle'
 
 export interface TodoItem {
   id: string
@@ -185,7 +186,10 @@ export default function Home() {
 
       <main id="main-content" className="min-h-screen p-6 md:p-8" role="main">
         <div className="max-w-7xl mx-auto">
-          <h1 className="text-4xl font-bold mb-8 text-gray-800">Productivity App</h1>
+          <div className="flex items-center justify-between mb-8">
+            <h1 className="text-4xl font-bold text-gray-800 dark:text-gray-100">Productivity App</h1>
+            <DarkModeToggle />
+          </div>
           
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <section id="todo-list" aria-labelledby="todo-list-heading">
